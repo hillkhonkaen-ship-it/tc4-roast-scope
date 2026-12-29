@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#b91c1c" />
+  <rect x="44" y="64" width="424" height="384" rx="32" fill="#ffffff" />
+  <rect x="64" y="128" width="384" height="64" fill="#fdf2f2" />
+  <rect x="64" y="256" width="384" height="64" fill="#fdf2f2" />
+  <path d="M84 150 C140 240, 180 280, 240 230 C300 180, 360 150, 428 118" fill="none" stroke="#dc2626" stroke-width="18" stroke-linecap="round" />
+  <path d="M84 210 C130 340, 165 360, 230 300 C295 240, 360 198, 428 158" fill="none" stroke="#1e293b" stroke-width="20" stroke-linecap="round" />
+  <circle cx="230" cy="300" r="16" fill="#1e293b" stroke="#ffffff" stroke-width="6" />
+  <text x="256" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="48" fill="#b91c1c">TC4</text>
+</svg>

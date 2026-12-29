@@ -1,0 +1,20 @@
+{
+  "name": "tc4-roast-scope",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Artisan-style coffee roasting graph logger for TC4 (Web Serial COM Port, BLE, and Android Bluetooth Classic APK)",
+  "scripts": {
+    "prepare-www": "node scripts/prepare-www.js",
+    "cap:init": "npx @capacitor/cli init \"TC4 Roast Scope\" com.tc4roast.scope --web-dir www",
+    "cap:add:android": "npx @capacitor/cli add android",
+    "cap:sync": "npm run prepare-www && npx @capacitor/cli sync android",
+    "cap:open": "npx @capacitor/cli open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TC4 Roast" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>TC4 Roast Scope — Coffee Roasting Logger</title>
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Toolbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-box" id="brand-box" title="คลิกเพื่อเปลี่ยนโลโก้และชื่อ">
+          <img id="brand-logo" class="brand-logo" src="icon.svg" alt="Logo" />
+          <span id="brand-name" class="brand-name">TC4 Roast</span>
+        </div>
+
+        <button id="btn-menu" class="icon-btn circle-btn" title="การเชื่อมต่อ / ตั้งค่า (Settings & Connect)" aria-label="Settings and Connect">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+
+        <div class="nav-group">
+          <button id="btn-home" class="icon-btn" title="รีเซ็ตมุมมอง (Reset Zoom)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+              <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
+            </svg>
+          </button>
+          <button id="btn-pan-left" class="icon-btn" title="เลื่อนซ้าย (Pan Left)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="11 18 5 12 11 6" />
+            </svg>
+          </button>
+          <button id="btn-pan-right" class="icon-btn" title="เลื่อนขวา (Pan Right)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </button>
+          <button id="btn-tool-pan" class="icon-btn toggle-btn" title="โหมดลากกราฟ (Pan Mode)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="21" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <polyline points="9 6 12 3 15 6" />
+              <polyline points="9 18 12 21 15 18" />
+              <polyline points="6 9 3 12 6 15" />
+              <polyline points="18 9 21 12 18 15" />
+            </svg>
+          </button>
+          <button id="btn-tool-zoom" class="icon-btn toggle-btn" title="โหมดซูม (Zoom Box)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10.5" cy="10.5" r="6" />
+              <line x1="15.2" y1="15.2" x2="20.5" y2="20.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cursor-readout" id="cursor-readout">
+          <div id="cursor-time">--:--</div>
+          <div id="cursor-temp">---.-°C</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="phase-boxes">
+          <div class="phase-item">
+            <span class="phase-label">ดราย%</span>
+            <div class="phase-lcd" id="lcd-dry-pct">---</div>
+          </div>
+          <div class="phase-item">
+            <span class="phase-label">เวลาดราย</span>
+            <div class="phase-lcd" id="lcd-dry-time">--:--</div>
+          </div>
+          <div class="phase-item">
+            <span class="phase-label">แครกแรก</span>
+            <div class="phase-lcd" id="lcd-fcs-time">--:--</div>
+          </div>
+        </div>
+
+        <button id="btn-power" class="action-btn power-btn is-off" title="เชื่อมต่อ/เริ่มอ่านค่า (เปิด/ปิด)">ปิด</button>
+        <button id="btn-start" class="action-btn start-btn" title="เริ่มจับเวลาการคั่ว">เริ่ม</button>
+
+        <div class="main-timer" id="main-timer" aria-label="Roast timer">00:00</div>
+      </div>
+    </header>
+
+    <!-- Status line -->
+    <div class="status-strip">
+      <span id="status-text">พร้อมใช้งาน — กดปุ่ม + หรือ ปิด เพื่อเชื่อมต่อ TC4</span>
+      <span class="status-right">
+        <span id="raw-preview-pill" class="badge badge-idle hidden" style="font-family:Consolas,monospace;cursor:default;"></span>
+        <span id="connection-badge" class="badge badge-idle" role="button" tabindex="0" title="คลิกเพื่อตั้งค่าการเชื่อมต่อ">ยังไม่เชื่อมต่อ</span>
+        <span id="dtr-badge" class="badge badge-dtr hidden">พัฒนา: --%</span>
+      </span>
+    </div>
+
+    <!-- Main Chart + Right LCD Sidebar -->
+    <main class="workspace">
+      <div class="chart-wrap" id="chart-wrap">
+        <canvas id="roast-chart"></canvas>
+      </div>
+
+      <aside class="lcd-sidebar">
+        <div class="lcd-group">
+          <div class="lcd-title lcd-title-et">ET</div>
+          <div class="lcd-box lcd-et" id="lcd-et">- - . -</div>
+        </div>
+        <div class="lcd-group">
+          <div class="lcd-title lcd-title-bt">BT</div>
+          <div class="lcd-box lcd-bt" id="lcd-bt">- - . -</div>
+        </div>
+        <div class="lcd-group">
+          <div class="lcd-title lcd-title-ror">Δ BT</div>
+          <div class="lcd-box lcd-ror" id="lcd-ror">- - . -</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Event Buttons -->
+    <footer class="event-bar">
+      <button class="event-btn btn-charge" data-event="CHARGE" title="คีย์ลัด: 1">ใส่เมล็ด</button>
+      <button class="event-btn btn-dry" data-event="DRY END" title="คีย์ลัด: 2">จบ<br />ดราย</button>
+      <button class="event-btn btn-fcs" data-event="FC START" title="คีย์ลัด: 3">แครกแรก<br />เริ่ม</button>
+      <button class="event-btn btn-fce" data-event="FC END" title="คีย์ลัด: 4">แครกแรก<br />จบ</button>
+      <button class="event-btn btn-scs" data-event="SC START" title="คีย์ลัด: 5">แครกสอง<br />เริ่ม</button>
+      <button class="event-btn btn-drop" data-event="DROP" title="คีย์ลัด: 6">ปล่อย<br />กาแฟ</button>
+    </footer>
+  </div>
+
+  <!-- Settings & Bluetooth Connection Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">การเชื่อมต่อ TC4 &amp; ตั้งค่า</h2>
+        <button id="btn-close-modal" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="conn-mode">โหมดเชื่อมต่อ</label>
+          <select id="conn-mode">
+            <option value="serial" selected>Bluetooth Classic / USB Serial (COM Port — Windows/Mac)</option>
+            <option value="native-bt">Android Bluetooth Classic (HC-05 / HC-06 ในแอป APK)</option>
+            <option value="ble">Bluetooth LE (Web Bluetooth — HM-10 / ESP32 / JDY)</option>
+            <option value="demo">โหมดจำลอง (Demo Simulator)</option>
+          </select>
+        </div>
+
+        <div id="native-bt-options" class="sub-panel hidden">
+          <div class="form-row">
+            <label for="native-bt-device">อุปกรณ์ Bluetooth ที่จับคู่ไว้ (Paired Devices)</label>
+            <div style="display: flex; gap: 8px;">
+              <select id="native-bt-device" style="flex: 1;">
+                <option value="">-- กดปุ่มโหลดรายการ --</option>
+              </select>
+              <button type="button" id="btn-scan-native-bt" class="btn-secondary">โหลดรายการ</button>
+            </div>
+          </div>
+          <p class="hint-text">จับคู่ HC-05 / HC-06 ในตั้งค่า Bluetooth ของมือถือก่อน (รหัสปกติ <code>1234</code> หรือ <code>0000</code>)</p>
+        </div>
+
+        <div id="serial-options" class="sub-panel">
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="serial-baud">Baud Rate</label>
+              <select id="serial-baud">
+                <option value="115200">115200 (TC4 default)</option>
+                <option value="57600">57600</option>
+                <option value="38400">38400</option>
+                <option value="19200">19200</option>
+                <option value="9600" selected>9600 (HC-05 / HC-06 default)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="poll-command">คำสั่งอ่านค่า (Polling)</label>
+              <select id="poll-command">
+                <option value="READ" selected>ส่ง "READ" (TC4 Standard)</option>
+                <option value="NONE">Passive (รับค่าอัตโนมัติไม่ส่งคำสั่ง)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="ble-options" class="sub-panel hidden">
+          <div class="form-row">
+            <label for="ble-preset">โปรไฟล์ BLE</label>
+            <select id="ble-preset">
+              <option value="hm10" selected>HM-10 / JDY-08 (Service 0xFFE0)</option>
+              <option value="nus">Nordic UART / ESP32 (6E400001-...)</option>
+              <option value="custom">กำหนด UUID เอง</option>
+            </select>
+          </div>
+          <div id="ble-custom-uuids" class="form-grid hidden">
+            <div class="form-row">
+              <label for="ble-service-uuid">Service UUID</label>
+              <input id="ble-service-uuid" type="text" placeholder="0000ffe0-0000-1000-8000-00805f9b34fb" />
+            </div>
+            <div class="form-row">
+              <label for="ble-char-uuid">Notify/Write Char UUID</label>
+              <input id="ble-char-uuid" type="text" placeholder="0000ffe1-0000-1000-8000-00805f9b34fb" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="sample-interval">ความถี่อ่านค่า (วินาที)</label>
+            <select id="sample-interval">
+              <option value="1000" selected>1.0 วินาที</option>
+              <option value="500">0.5 วินาที</option>
+              <option value="2000">2.0 วินาที</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="ror-window">RoR Smoothing (ΔBT)</label>
+            <select id="ror-window">
+              <option value="15" selected>15 วินาที</option>
+              <option value="10">10 วินาที</option>
+              <option value="30">30 วินาที</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="et-index">ตำแหน่งช่อง ET</label>
+            <input id="et-index" type="number" min="0" max="7" value="1" />
+          </div>
+          <div class="form-row">
+            <label for="bt-index">ตำแหน่งช่อง BT</label>
+            <input id="bt-index" type="number" min="0" max="7" value="2" />
+          </div>
+        </div>
+        <p class="hint-text">
+          TC4 มาตรฐานส่งกลับเป็น <code>Ambient,ET,BT,...</code> (index: ET=1, BT=2) หากส่งแค่ 2 ค่า <code>ET,BT</code> ให้ตั้งเป็น ET=0, BT=1
+        </p>
+
+        <div class="modal-actions-row">
+          <button id="btn-connect-modal" class="btn-primary">เชื่อมต่อ / เริ่มใช้งาน</button>
+          <button id="btn-disconnect-modal" class="btn-secondary">ตัดการเชื่อมต่อ</button>
+        </div>
+
+        <div class="log-box" style="display:flex;flex-direction:column;flex-shrink:0;min-height:130px;background:#0f172a;color:#e2e8f0;border-radius:6px;overflow:hidden;">
+          <div class="log-header" style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#1e293b;color:#cbd5e1;font-size:11px;font-weight:700;">
+            <span id="raw-log-title">Raw Data Log (TX: 0 | RX: 0 B)</span>
+            <div style="display:flex;gap:4px;">
+              <button type="button" id="btn-send-chan" class="btn-tiny" style="background:#0f766e;" title="ส่ง CHAN;1200 เปิดช่อง ET/BT">CHAN;1200</button>
+              <button type="button" id="btn-send-read" class="btn-tiny" title="ส่งคำสั่ง READ\n ไปยังบอร์ด TC4">READ</button>
+              <button type="button" id="btn-clear-log" class="btn-tiny" style="background:#475569;" title="ล้างข้อความ Log">ล้าง</button>
+            </div>
+          </div>
+          <pre id="raw-log" style="display:block;margin:0;padding:8px 10px;min-height:95px;max-height:150px;overflow-y:auto;font-family:Consolas,monospace;font-size:11px;color:#38bdf8;white-space:pre-wrap;line-height:1.45;">ยังไม่มีข้อมูล...</pre>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="sub-panel">
+          <div class="form-row">
+            <label for="input-brand-name">ชื่อร้าน / ชื่อแอป</label>
+            <input id="input-brand-name" type="text" placeholder="เช่น My Coffee Roastery" maxlength="40" />
+          </div>
+          <div class="form-row">
+            <label>โลโก้ร้าน (PNG / JPG / SVG)</label>
+            <div class="brand-preview">
+              <img id="modal-brand-logo-preview" src="icon.svg" alt="Preview" />
+              <label class="btn-secondary file-label">
+                เลือกรูปโลโก้
+                <input id="input-brand-logo" type="file" accept="image/*" hidden />
+              </label>
+              <button type="button" id="btn-reset-brand" class="btn-secondary">ค่าเริ่มต้น</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="file-actions">
+          <button id="btn-export-csv" class="btn-secondary">บันทึก CSV</button>
+          <button id="btn-export-json" class="btn-secondary">บันทึก JSON</button>
+          <label class="btn-secondary file-label">
+            โหลดกราฟอ้างอิง (BG)
+            <input id="input-load-bg" type="file" accept=".json,.csv" hidden />
+          </label>
+          <button id="btn-clear-roast" class="btn-danger">ล้างข้อมูล / เริ่มใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tc4-connection.js?v=14"></script>
+  <script src="chart.js?v=14"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>

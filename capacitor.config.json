@@ -1,0 +1,11 @@
+{
+  "appId": "com.tc4roast.scope",
+  "appName": "TC4 Roast Scope",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
