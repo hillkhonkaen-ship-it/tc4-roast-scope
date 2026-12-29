@@ -145,7 +145,23 @@ public class BluetoothClassicPlugin extends Plugin {
 
                 BluetoothDevice device = adapter.getRemoteDevice(address);
                 socket = device.createRfcommSocketToServiceRecord(SPP_UUID);
-                socket.connect();
+                try {
+                    socket.connect();
+                } catch (IOException primaryErr) {
+                    // Fallback RFCOMM channel 1 for HC-05 / HC-06 compatibility on some Android phones
+                    Log.w(TAG, "Primary SPP connect failed, trying RFCOMM channel 1 fallback", primaryErr);
+                    try {
+                        socket.close();
+                    } catch (IOException ignored) {}
+                    try {
+                        socket = (BluetoothSocket) device.getClass()
+                            .getMethod("createRfcommSocket", int.class)
+                            .invoke(device, 1);
+                        socket.connect();
+                    } catch (Exception fallbackErr) {
+                        throw new IOException(primaryErr.getMessage(), fallbackErr);
+                    }
+                }
 
                 inputStream = socket.getInputStream();
                 outputStream = socket.getOutputStream();
