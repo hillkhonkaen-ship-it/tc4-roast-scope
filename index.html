@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title>TC4 Roast Scope — Coffee Roasting Logger</title>
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <div class="app-shell">
@@ -225,9 +225,12 @@
           <div class="form-row">
             <label for="ror-window">RoR Smoothing (ΔBT)</label>
             <select id="ror-window">
-              <option value="15" selected>15 วินาที</option>
               <option value="10">10 วินาที</option>
+              <option value="15" selected>15 วินาที</option>
+              <option value="20">20 วินาที</option>
               <option value="30">30 วินาที</option>
+              <option value="45">45 วินาที</option>
+              <option value="60">60 วินาที</option>
             </select>
           </div>
         </div>
@@ -298,8 +301,8 @@
     </div>
   </div>
 
-  <script src="tc4-connection.js?v=14"></script>
-  <script src="chart.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="tc4-connection.js?v=15"></script>
+  <script src="chart.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

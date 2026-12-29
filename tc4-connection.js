@@ -117,13 +117,34 @@ class TC4Connection {
       const res = await plugin.connect({ address: addr });
       this.connected = true;
       this.receivedAnyData = false;
+      this.txCount = 0;
+      this.rxBytes = 0;
       const name = (res && res.name) || addr;
-      this.onStatus("connected", `BT Classic connected (${name}) — กำลังรอข้อมูล...`);
+      this.onStatus("connected", `เชื่อมต่อ BT Classic (${name}) — กำลังรอข้อมูล...`);
+      this.onRawLine(`[INFO] เชื่อมต่อ ${name} (${addr}) สำเร็จ`);
 
       if (this.config.pollCommand === "READ") {
-        await plugin.write({ data: "CHAN;1200\n" }).catch(() => {});
-        await plugin.write({ data: "UNITS;C\n" }).catch(() => {});
-        this._startPolling(() => plugin.write({ data: "READ\n" }).catch((err) => this.onError(err)));
+        // Space out CHAN;1200 -> UNITS;C -> READ so HC-05/HC-06 RFCOMM never merges commands
+        setTimeout(async () => {
+          if (!this.connected || this.mode !== "native-bt") return;
+          await plugin.write({ data: "CHAN;1200\n" }).catch((err) => this.onError(err));
+          this.txCount += 1;
+          this.onRawLine("[TX] CHAN;1200\\n (เปิดช่อง ET/BT)");
+          setTimeout(async () => {
+            if (!this.connected || this.mode !== "native-bt") return;
+            await plugin.write({ data: "UNITS;C\n" }).catch((err) => this.onError(err));
+            this.txCount += 1;
+            this.onRawLine("[TX] UNITS;C\\n");
+            setTimeout(() => {
+              if (this.connected && this.mode === "native-bt") {
+                this._startPolling(() => {
+                  this.txCount += 1;
+                  return plugin.write({ data: "READ\n" }).catch((err) => this.onError(err));
+                });
+              }
+            }, 350);
+          }, 350);
+        }, 1200);
       }
       this._armNoDataHint();
       return;
