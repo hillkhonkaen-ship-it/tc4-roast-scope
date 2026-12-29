@@ -1,4 +1,4 @@
-const CACHE_NAME = "tc4-roast-scope-v15";
+const CACHE_NAME = "tc4-roast-scope-v16";
 const ASSETS = [
   "./",
   "./index.html",

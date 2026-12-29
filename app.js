@@ -55,6 +55,8 @@
   const btnClearRoast = document.getElementById("btn-clear-roast");
   const btnSendRead = document.getElementById("btn-send-read");
   const btnSendChan = document.getElementById("btn-send-chan");
+  const btnSendChan21 = document.getElementById("btn-send-chan21");
+  const btnSendChan1234 = document.getElementById("btn-send-chan1234");
   const btnClearLog = document.getElementById("btn-clear-log");
   const rawLogTitleEl = document.getElementById("raw-log-title");
   const rawPreviewPillEl = document.getElementById("raw-preview-pill");
@@ -515,6 +517,8 @@
   brandBox.addEventListener("click", () => modal.classList.remove("hidden"));
   connBadge.addEventListener("click", () => modal.classList.remove("hidden"));
   btnSendChan.addEventListener("click", () => tc4.sendCommand("CHAN;1200"));
+  btnSendChan21.addEventListener("click", () => tc4.sendCommand("CHAN;2100"));
+  btnSendChan1234.addEventListener("click", () => tc4.sendCommand("CHAN;1234"));
   btnSendRead.addEventListener("click", () => tc4.sendManualRead());
   btnClearLog.addEventListener("click", () => {
     state.rawLines = [];
@@ -683,6 +687,13 @@
     localStorage.removeItem(BRAND_LOGO_KEY);
     applyBrand("", "");
   });
+
+  // Keep TX/RX counter fresh even while polling quietly
+  setInterval(() => {
+    if (rawLogTitleEl && tc4.connected) {
+      rawLogTitleEl.textContent = `Raw Data Log (TX: ${tc4.txCount || 0} | RX: ${tc4.rxBytes || 0} B)`;
+    }
+  }, 1000);
 
   // Initial draw
   syncChart();

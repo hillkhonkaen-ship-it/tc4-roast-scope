@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title>TC4 Roast Scope — Coffee Roasting Logger</title>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <div class="app-shell">
@@ -257,8 +257,10 @@
         <div class="log-box" style="display:flex;flex-direction:column;flex-shrink:0;min-height:130px;background:#0f172a;color:#e2e8f0;border-radius:6px;overflow:hidden;">
           <div class="log-header" style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#1e293b;color:#cbd5e1;font-size:11px;font-weight:700;">
             <span id="raw-log-title">Raw Data Log (TX: 0 | RX: 0 B)</span>
-            <div style="display:flex;gap:4px;">
-              <button type="button" id="btn-send-chan" class="btn-tiny" style="background:#0f766e;" title="ส่ง CHAN;1200 เปิดช่อง ET/BT">CHAN;1200</button>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button type="button" id="btn-send-chan" class="btn-tiny" style="background:#0f766e;" title="ส่ง CHAN;1200 เปิดช่อง 1,2">1200</button>
+              <button type="button" id="btn-send-chan21" class="btn-tiny" style="background:#0369a1;" title="ส่ง CHAN;2100 สลับช่อง 2,1">2100</button>
+              <button type="button" id="btn-send-chan1234" class="btn-tiny" style="background:#7c3aed;" title="ส่ง CHAN;1234 เปิดทั้ง 4 ช่อง">1234</button>
               <button type="button" id="btn-send-read" class="btn-tiny" title="ส่งคำสั่ง READ\n ไปยังบอร์ด TC4">READ</button>
               <button type="button" id="btn-clear-log" class="btn-tiny" style="background:#475569;" title="ล้างข้อความ Log">ล้าง</button>
             </div>
@@ -301,8 +303,8 @@
     </div>
   </div>
 
-  <script src="tc4-connection.js?v=15"></script>
-  <script src="chart.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="tc4-connection.js?v=16"></script>
+  <script src="chart.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
